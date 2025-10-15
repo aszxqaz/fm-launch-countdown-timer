@@ -1,0 +1,145 @@
+.calendar {
+  --calendar-cuts-radius: calc(0.05 * var(--calendar-size));
+  --calendar-border-radius: calc(0.05 * var(--calendar-size));
+  --calendar-plate-bg-color: #343650;
+  --calendar-plate-bg-color--shaded: #2b2d43;
+  --calendar-plate-color--shaded: #d34e6e;
+  --calendar-font-size: calc(var(--calendar-size) * 0.55);
+  --calendar-size: 4.375rem;
+
+  @media (min-width: 40em) {
+    --calendar-size: 5.625rem;
+  }
+
+  @media (min-width: 55em) {
+    --calendar-size: 6.875rem;
+  }
+
+  @media (min-width: 75em) {
+    --calendar-size: 8.125rem;
+  }
+
+  @media (min-width: 90em) {
+    --calendar-size: 9.375rem;
+  }
+
+  position: relative;
+  width: var(--calendar-size);
+  height: var(--calendar-size);
+  perspective: 400px;
+
+  border-radius: 8px;
+  box-shadow: 0 10px 0 0 var(--color-darkest),
+    inset 0 0 0 var(--calendar-cuts-radius) var(--color-darkest);
+
+  > * {
+    position: absolute;
+    width: 100%;
+    height: 50%;
+  }
+}
+
+.calendar__top,
+.calendar__bottom {
+  overflow: clip;
+
+  > * {
+    position: absolute;
+  }
+}
+
+.calendar__top {
+  > * {
+    top: 0;
+  }
+}
+
+.calendar__bottom {
+  top: 50%;
+
+  > * {
+    bottom: 0;
+  }
+}
+
+.calendar__rotator {
+  transform-origin: bottom;
+  transform-style: preserve-3d;
+  will-change: transform;
+
+  > * {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    overflow: clip;
+  }
+}
+
+.calendar__rotator.active {
+  box-shadow: 0 -1px 0 0 rgb(0 0 0 / 0.2);
+}
+
+.calendar__back {
+  transform: rotateY(-0.5turn);
+
+  > * {
+    transform: rotateX(0.5turn) rotateY(0.5turn) rotateZ(0);
+  }
+}
+
+.calendar__plate {
+  width: 100%;
+  height: var(--calendar-size);
+
+  display: grid;
+  place-items: center;
+
+  background-color: var(--calendar-plate-bg-color);
+  color: var(--calendar-plate-color);
+
+  font-size: var(--calendar-font-size);
+  font-weight: 700;
+  letter-spacing: 0.0277777777777778em;
+}
+
+.calendar__plate--shaded {
+  background-color: var(--calendar-plate-bg-color--shaded);
+}
+
+.cuts {
+  mask: radial-gradient(
+      var(--calendar-cuts-radius) at var(--calendar-cuts-radius)
+        var(--cuts-stop),
+      #0000 98%,
+      #000
+    )
+    calc(var(--calendar-cuts-radius) * -1);
+}
+
+.cuts--bottom {
+  --cuts-stop: 100%;
+}
+
+.cuts--top {
+  --cuts-stop: 0%;
+}
+
+.corner-top {
+  border-top-left-radius: var(--calendar-border-radius);
+  border-top-right-radius: var(--calendar-border-radius);
+}
+
+.corner-bottom {
+  border-bottom-left-radius: var(--calendar-border-radius);
+  border-bottom-right-radius: var(--calendar-border-radius);
+}
+
+.calendar__line {
+  height: 2px;
+  width: calc(100% - 2 * var(--calendar-cuts-radius));
+  left: var(--calendar-cuts-radius);
+  top: calc(50% - 1px);
+  right: var(--calendar-cuts-radius);
+  background-color: rgb(0 0 0 / 0.25);
+}

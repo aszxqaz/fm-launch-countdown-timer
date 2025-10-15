@@ -1,0 +1,12 @@
+:root {
+  --dark-blue: #231d2b;
+  --color-accent: #fb5e84;
+  --calendar-plate-color: var(--color-accent);
+
+  --color-darkest: #191a23;
+  --color-secondary: #8385a9;
+}
+
+.white {
+  color: white;
+}

@@ -1,0 +1,13 @@
+.layout {
+  padding-top: 9rem;
+  padding-bottom: clamp(3rem, 2.5rem + 2.25vw, 4.5rem);
+  padding-inline: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.layout__heading {
+  margin-bottom: clamp(3.375rem, 2.3rem + 4.5vw, 9.375rem);
+  text-align: center;
+}
